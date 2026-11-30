@@ -84,8 +84,14 @@ export function SignUpForm() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="text-xl">Create account</CardTitle>
+      <CardHeader className="text-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt="C.L.A.S.S. logo"
+          className="mx-auto mb-3 h-12 w-auto object-contain"
+        />
+        <CardTitle className="text-xl">Create your account</CardTitle>
         <CardDescription>Join mentor classes and study sessions with your peers.</CardDescription>
       </CardHeader>
       <CardContent>

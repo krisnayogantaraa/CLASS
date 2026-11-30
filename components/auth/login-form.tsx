@@ -40,8 +40,14 @@ export function LoginForm({ initialError }: { initialError: string | null }) {
   return (
     <div className="flex flex-col gap-4">
       <Card>
-        <CardHeader>
-          <CardTitle className="text-xl">Sign in</CardTitle>
+        <CardHeader className="text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="C.L.A.S.S. logo"
+            className="mx-auto mb-3 h-12 w-auto object-contain"
+          />
+          <CardTitle className="text-xl">Sign in to C.L.A.S.S.</CardTitle>
           <CardDescription>Use your campus email to continue.</CardDescription>
         </CardHeader>
         <CardContent>

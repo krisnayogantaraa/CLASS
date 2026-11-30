@@ -6,6 +6,12 @@ export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center gap-8 px-6 py-16">
       <div className="flex flex-col gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt="C.L.A.S.S. logo"
+          className="mb-2 h-16 w-auto self-start object-contain"
+        />
         <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
           <span className="font-semibold text-blue-700">C.L.A.S.S.</span>
           <span className="text-slate-300">|</span>

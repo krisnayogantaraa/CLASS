@@ -16,9 +16,15 @@ export function Navbar({ fullName, creditBalance, onboarded }: NavbarProps) {
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-4 px-4 sm:px-6">
         <Link
           href={onboarded ? "/discover" : "/onboarding"}
-          className="text-sm font-semibold tracking-tight text-blue-700"
+          className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-blue-700"
         >
-          C.L.A.S.S.
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="C.L.A.S.S. logo"
+            className="h-7 w-auto object-contain"
+          />
+          <span>C.L.A.S.S.</span>
         </Link>
 
         {onboarded && <NavLinks />}
