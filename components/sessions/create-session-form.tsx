@@ -34,10 +34,20 @@ const DURATION_OPTIONS = [
 ] as const;
 const CREDIT_OPTIONS = [1, 2, 3, 4, 5] as const;
 
-/** Default start date = tomorrow in Asia/Jakarta (YYYY-MM-DD). */
-function defaultTomorrowWib(): string {
-  const tomorrow = new Date(Date.now() + (7 + 24) * 60 * 60 * 1000);
-  return tomorrow.toISOString().slice(0, 10);
+function mergeTagInput(currentTags: string[], rawInput: string): string[] {
+  const next = [...currentTags];
+  for (const part of rawInput.split(",")) {
+    if (next.length >= MAX_TAGS) break;
+    const cleaned = part
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .slice(0, 24);
+    if (cleaned && !next.includes(cleaned)) {
+      next.push(cleaned);
+    }
+  }
+  return next;
 }
 
 function previewEndTime(startTime: string, durationMinutes: number): string | null {
@@ -49,7 +59,13 @@ function previewEndTime(startTime: string, durationMinutes: number): string | nu
   return `${startTime} - ${endH}:${endM} WIB`;
 }
 
-export function CreateSessionForm({ subjects }: { subjects: SubjectOption[] }) {
+export function CreateSessionForm({
+  subjects,
+  defaultStartDate,
+}: {
+  subjects: SubjectOption[];
+  defaultStartDate: string;
+}) {
   const [isPending, startTransition] = useTransition();
 
   const [type, setType] = useState<SessionType>("mentor_class");
@@ -60,7 +76,7 @@ export function CreateSessionForm({ subjects }: { subjects: SubjectOption[] }) {
   const [description, setDescription] = useState("");
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState("");
-  const [startDate, setStartDate] = useState(defaultTomorrowWib);
+  const [startDate, setStartDate] = useState(defaultStartDate);
   const [startTime, setStartTime] = useState("19:00");
   const [durationMinutes, setDurationMinutes] = useState<number>(90);
   const [mode, setMode] = useState<SessionMode>("online");
@@ -76,16 +92,10 @@ export function CreateSessionForm({ subjects }: { subjects: SubjectOption[] }) {
   );
 
   function addTag() {
-    const cleaned = tagInput
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, "-")
-      .slice(0, 24);
-    if (!cleaned || tags.includes(cleaned) || tags.length >= MAX_TAGS) {
-      setTagInput("");
-      return;
+    const next = mergeTagInput(tags, tagInput);
+    if (next.length !== tags.length) {
+      setTags(next);
     }
-    setTags([...tags, cleaned]);
     setTagInput("");
   }
 
@@ -118,13 +128,21 @@ export function CreateSessionForm({ subjects }: { subjects: SubjectOption[] }) {
       return setError("Capacity must be a whole number between 2 and 50.");
     }
 
+    const finalTags = tagInput.trim() ? mergeTagInput(tags, tagInput) : tags;
+    if (tagInput.trim()) {
+      if (finalTags.length !== tags.length) {
+        setTags(finalTags);
+      }
+      setTagInput("");
+    }
+
     startTransition(async () => {
       const result = await createSessionAction({
         type,
         subjectId: Number(subjectId),
         title,
         description,
-        tags,
+        tags: finalTags,
         mode,
         location,
         meetingUrl,

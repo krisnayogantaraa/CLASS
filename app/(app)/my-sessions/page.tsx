@@ -106,7 +106,7 @@ export default async function MySessionsPage() {
           </div>
 
           {/* Recent 5 transactions */}
-          <div className="flex flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3">
             <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <History size={14} className="text-slate-400" />
               Recent Credit Activity

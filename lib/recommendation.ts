@@ -257,7 +257,7 @@ export function getRecommendedSessions<S extends RecommendationSession>(
         byStartAsc(a.session, b.session),
     )
     .slice(0, MIN_RECOMMENDATIONS - matches.length)
-    .map((r) => ({ session: r.session, score: r.score, reasons: ["Popular"], source: "popular" as const }));
+    .map((r) => ({ session: r.session, score: r.score, reasons: [], source: "popular" as const }));
 
   return [...matches, ...popular];
 }

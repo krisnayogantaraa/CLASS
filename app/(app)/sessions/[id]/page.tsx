@@ -168,21 +168,27 @@ export default async function SessionDetailPage({
                       {session.mode === "online" ? "Online Meeting" : "Campus Location"}
                     </dt>
                     {session.mode === "online" ? (
-                      session.meeting_url ? (
-                        <dd className="mt-0.5">
-                          <a
-                            href={session.meeting_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 break-all font-medium text-blue-700 hover:underline"
-                          >
-                            {session.meeting_url}
-                            <ExternalLink size={13} className="shrink-0" />
-                          </a>
-                        </dd>
+                      isHost || isJoined ? (
+                        session.meeting_url ? (
+                          <dd className="mt-0.5">
+                            <a
+                              href={session.meeting_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 break-all font-medium text-blue-700 hover:underline"
+                            >
+                              {session.meeting_url}
+                              <ExternalLink size={13} className="shrink-0" />
+                            </a>
+                          </dd>
+                        ) : (
+                          <dd className="mt-0.5 text-slate-700">
+                            Online (meeting link will be shared by host)
+                          </dd>
+                        )
                       ) : (
-                        <dd className="mt-0.5 text-slate-700">
-                          Online (meeting link will be shared by host)
+                        <dd className="mt-0.5 text-slate-500">
+                          Join session to unlock meeting link
                         </dd>
                       )
                     ) : (

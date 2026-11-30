@@ -133,8 +133,10 @@ export function SessionCard({
         </div>
       </dl>
 
-      {/* Transparent reason chips (recommendation cards only) */}
-      {recommendation && recommendation.reasons.length > 0 && (
+      {/* Transparent reason chips (matched recommendation cards only) */}
+      {recommendation &&
+        recommendation.source === "match" &&
+        recommendation.reasons.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {recommendation.reasons.slice(0, 4).map((reason) => (
             <span

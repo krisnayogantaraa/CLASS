@@ -6,8 +6,15 @@ import { CreateSessionForm } from "@/components/sessions/create-session-form";
 export const metadata = { title: "Create Session | C.L.A.S.S." };
 export const dynamic = "force-dynamic";
 
+/** Default start date = tomorrow in Asia/Jakarta (YYYY-MM-DD). */
+function getDefaultTomorrowWib(): string {
+  const tomorrow = new Date(Date.now() + (7 + 24) * 60 * 60 * 1000);
+  return tomorrow.toISOString().slice(0, 10);
+}
+
 export default async function NewSessionPage() {
   const supabase = await createClient();
+  const defaultStartDate = getDefaultTomorrowWib();
   const { data: subjects } = await supabase
     .from("subjects")
     .select("id, code, name")
@@ -34,7 +41,10 @@ export default async function NewSessionPage() {
         </p>
       </div>
 
-      <CreateSessionForm subjects={subjects ?? []} />
+      <CreateSessionForm
+        subjects={subjects ?? []}
+        defaultStartDate={defaultStartDate}
+      />
     </div>
   );
 }

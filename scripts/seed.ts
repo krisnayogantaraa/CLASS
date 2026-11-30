@@ -549,8 +549,42 @@ async function main() {
   const uid = (key: PersonaKey) => userId.get(key)!;
   console.log(`[seed] demo users: ${PERSONAS.length} (@${EMAIL_DOMAIN})`);
 
-  // 3. Sessions
+  // 3. Clean up any extra non-seed sessions created by demo users, then upsert baseline sessions
   {
+    const seedSessionIds = new Set(SESSIONS.map((s) => s.id));
+    const { data: demoHostedSessions, error: fetchErr } = await supabase
+      .from("sessions")
+      .select("id")
+      .in("host_id", demoIds);
+    fail("fetch demo-hosted sessions", fetchErr);
+
+    const extraSessionIds = (demoHostedSessions ?? [])
+      .map((row) => row.id)
+      .filter((id) => !seedSessionIds.has(id));
+
+    if (extraSessionIds.length > 0) {
+      // Remove participants first to satisfy ON DELETE RESTRICT on session_participants.session_id.
+      const { error: epErr } = await supabase
+        .from("session_participants")
+        .delete()
+        .in("session_id", extraSessionIds);
+      fail("delete extra session participants", epErr);
+
+      const { error: etErr } = await supabase
+        .from("credit_transactions")
+        .delete()
+        .in("session_id", extraSessionIds);
+      fail("delete extra session transactions", etErr);
+
+      const { error: esErr } = await supabase
+        .from("sessions")
+        .delete()
+        .in("id", extraSessionIds);
+      fail("delete extra demo sessions", esErr);
+
+      console.log(`[seed] removed extra demo sessions: ${extraSessionIds.length}`);
+    }
+
     const rows = SESSIONS.map((s) => {
       const start = at(s.dayOffset, s.startTime);
       return {
