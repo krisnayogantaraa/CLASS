@@ -12,7 +12,7 @@ C.L.A.S.S. is a peer-learning web platform for undergraduate students where ever
 
 ## Live Deployment
 
-- **Production URL:** `[Live URL on Vercel]`
+- **Production URL:** `[https://class-peach-three.vercel.app/](https://class-peach-three.vercel.app/)`
 
 ---
 
@@ -141,6 +141,6 @@ To adhere strictly to STACK 2026 rules, this submission delivers one complete, s
 ### Material AI Assistance Disclosure
 In accordance with competition transparency guidelines, AI tools were used as development and writing assistants during this project:
 - **Google Gemini:** Proposal review, rubric alignment, English copy-editing, and documentation drafting.
-- **Antigravity (Claude Opus 5.5, Claude Sonnet 5.5, Gemini 4):** Technical blueprint analysis, SQL schema/RLS drafting, and full-stack coding assistance.
+- **Antigravity (Claude Opus 5.5, Claude Sonnet 5.5, Gemini 4):** Technical blueprint analysis, SQL schema/RLS drafting, MVP scope planning, QA testing, and full-stack coding assistance.
 
 All architectural decisions, database migrations, security policies, feature scopes, and end-to-end testing were reviewed, verified, and integrated by the team.
