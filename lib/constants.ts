@@ -19,11 +19,18 @@ export const DEMO_ACCOUNTS = [
 ] as const;
 
 /** Time slots in Asia/Jakarta, 24h. Shared by onboarding and the recommendation engine. */
-export const TIME_SLOTS: { value: TimeSlot; label: string; hours: string }[] = [
-  { value: "morning", label: "Morning", hours: "06:00-12:00" },
-  { value: "afternoon", label: "Afternoon", hours: "12:00-15:00" },
-  { value: "evening", label: "Evening", hours: "15:00-18:00" },
-  { value: "night", label: "Night", hours: "18:00-22:00" },
+export const TIME_SLOTS: {
+  value: TimeSlot;
+  label: string;
+  hours: string;
+  /** Inclusive start hour, exclusive end hour (24h, Asia/Jakarta). */
+  startHour: number;
+  endHour: number;
+}[] = [
+  { value: "morning", label: "Morning", hours: "06:00-12:00", startHour: 6, endHour: 12 },
+  { value: "afternoon", label: "Afternoon", hours: "12:00-15:00", startHour: 12, endHour: 15 },
+  { value: "evening", label: "Evening", hours: "15:00-18:00", startHour: 15, endHour: 18 },
+  { value: "night", label: "Night", hours: "18:00-22:00", startHour: 18, endHour: 22 },
 ];
 
 export const MODE_OPTIONS: { value: PreferredMode; label: string }[] = [
