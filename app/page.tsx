@@ -39,10 +39,10 @@ export default function Home() {
 
       <div className="flex gap-2">
         <Button asChild>
-          <Link href="/auth/sign-up">Create account</Link>
+          <Link href="/sign-up">Create account</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/auth/login">Sign in</Link>
+          <Link href="/login">Sign in</Link>
         </Button>
       </div>
     </main>
