@@ -14,9 +14,20 @@ const timeFormat = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
+const shortDateFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: TIME_ZONE,
+  month: "short",
+  day: "numeric",
+});
+
 /** "Tue, Dec 1" in WIB. */
 export function formatSessionDate(startIso: string): string {
   return dateFormat.format(new Date(startIso));
+}
+
+/** "Nov 30" in WIB. */
+export function formatShortDate(iso: string): string {
+  return shortDateFormat.format(new Date(iso));
 }
 
 /** "19:30 - 21:00 WIB" */
